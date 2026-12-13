@@ -1,7 +1,9 @@
 import type { DB } from './db/database';
 import type { Clock } from './domain/clock';
+import { EventRepository } from './repositories/eventRepository';
 import { UserRepository } from './repositories/userRepository';
 import { AuthService } from './services/authService';
+import { EventService } from './services/eventService';
 import { TokenService } from './services/tokenService';
 
 export interface ContainerOptions {
@@ -22,6 +24,7 @@ export interface Container {
   tokenService: TokenService;
   authService: AuthService;
   userRepository: UserRepository;
+  eventService: EventService;
 }
 
 export function buildContainer(options: ContainerOptions): Container {
@@ -29,6 +32,8 @@ export function buildContainer(options: ContainerOptions): Container {
   const userRepository = new UserRepository(db);
   const tokenService = new TokenService(options.jwtSecret, options.jwtExpiresIn);
   const authService = new AuthService(userRepository, tokenService, clock, options.bcryptRounds);
+  const eventRepository = new EventRepository(db);
+  const eventService = new EventService(eventRepository, clock);
 
-  return { db, clock, tokenService, authService, userRepository };
+  return { db, clock, tokenService, authService, userRepository, eventService };
 }
