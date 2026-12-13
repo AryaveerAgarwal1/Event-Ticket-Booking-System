@@ -22,3 +22,53 @@ export const eventInputSchema = z.object({
     .int('Seats must be a whole number')
     .min(0, 'Seats cannot be negative'),
 });
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Accepts an ISO date-time, or a plain YYYY-MM-DD date expanded to the start/end of that UTC day. */
+const dateBound = (edge: 'start' | 'end') =>
+  z
+    .string()
+    .trim()
+    .refine((v) => (DATE_ONLY.test(v) || z.iso.datetime({ offset: true }).safeParse(v).success) && !Number.isNaN(Date.parse(v)), {
+      message: 'must be an ISO date (YYYY-MM-DD) or date-time',
+    })
+    .transform((v) =>
+      DATE_ONLY.test(v)
+        ? `${v}T${edge === 'start' ? '00:00:00.000' : '23:59:59.999'}Z`
+        : new Date(v).toISOString(),
+    );
+
+const priceBound = z
+  .string()
+  .trim()
+  .regex(/^\d+(\.\d{1,2})?$/, 'must be a non-negative amount')
+  .transform(Number);
+
+const optionalText = z
+  .string()
+  .trim()
+  .max(200)
+  .optional()
+  .transform((v) => (v ? v : undefined));
+
+/** Query-string schema for GET /api/events/search. */
+export const eventSearchSchema = z
+  .object({
+    name: optionalText,
+    venue: optionalText,
+    category: z.enum(EVENT_CATEGORIES).optional(),
+    dateFrom: dateBound('start').optional(),
+    dateTo: dateBound('end').optional(),
+    minPrice: priceBound.optional(),
+    maxPrice: priceBound.optional(),
+    includePast: z.enum(['true', 'false']).optional().transform((v) => v === 'true'),
+  })
+  .refine((q) => q.minPrice === undefined || q.maxPrice === undefined || q.minPrice <= q.maxPrice, {
+    message: 'minPrice cannot be greater than maxPrice',
+    path: ['minPrice'],
+  })
+  .refine((q) => !q.dateFrom || !q.dateTo || q.dateFrom <= q.dateTo, {
+    message: 'dateFrom cannot be after dateTo',
+    path: ['dateFrom'],
+  });

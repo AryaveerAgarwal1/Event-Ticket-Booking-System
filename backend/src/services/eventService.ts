@@ -1,6 +1,7 @@
 import type { Clock } from '../domain/clock';
 import { ConflictError, ValidationError } from '../domain/errors';
 import type { Event, EventCategory } from '../domain/event';
+import type { EventSearchCriteria } from '../domain/eventSearch';
 import { toCents } from '../domain/money';
 import type { EventRepository } from '../repositories/eventRepository';
 
@@ -37,6 +38,19 @@ export class EventService {
       seatsAvailable: input.seatsAvailable,
       createdAt: now,
       updatedAt: now,
+    });
+  }
+
+  /** Events that have not started yet, soonest first. */
+  listUpcoming(): Event[] {
+    return this.events.search({ startsAfter: this.clock.now().toISOString() });
+  }
+
+  /** Searches events; started events are excluded unless `includePast` is set. */
+  search(criteria: Omit<EventSearchCriteria, 'startsAfter'>, includePast = false): Event[] {
+    return this.events.search({
+      ...criteria,
+      ...(includePast ? {} : { startsAfter: this.clock.now().toISOString() }),
     });
   }
 
