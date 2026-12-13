@@ -44,7 +44,7 @@ export function SearchFilters({ value, onChange }: SearchFiltersProps) {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Category">
+      <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="Category">
         <Chip active={!value.category} onClick={() => set('category', '')}>All</Chip>
         {CATEGORIES.map((c) => (
           <Chip key={c} active={value.category === c} onClick={() => set('category', value.category === c ? '' : c)}>
@@ -95,7 +95,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`rounded-full px-3.5 py-1.5 text-sm font-medium capitalize transition ${
+      className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium capitalize transition ${
         active ? 'bg-ink text-paper' : 'border border-ink/10 bg-white text-ink-soft hover:border-ink/30 hover:text-ink'
       }`}
     >

@@ -110,7 +110,7 @@ function BookingStub({ booking, canCancel, onCancel }: { booking: Booking; canCa
   return (
     <article className="ticket-shadow animate-rise">
       <div className={`stub flex overflow-hidden rounded-2xl bg-white ${cancelled ? 'opacity-70' : ''}`}>
-        <div className={`flex w-28 shrink-0 flex-col items-center justify-center py-5 text-white ${cancelled ? 'bg-ink/40' : look.stub}`}>
+        <div className={`flex w-28 shrink-0 flex-col items-center justify-center py-5 ${cancelled ? 'bg-ink/40 text-white' : `${look.stub} ${look.onStub}`}`}>
           <span className="font-display text-4xl leading-none font-extrabold">{day}</span>
           <span className="mt-1 text-xs font-semibold tracking-wider">{month}</span>
         </div>

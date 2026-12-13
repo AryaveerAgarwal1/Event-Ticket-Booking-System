@@ -60,9 +60,9 @@ export function AuthPage({ mode }: { mode: Mode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
-      <section className="relative hidden overflow-hidden bg-ink p-12 text-paper lg:flex lg:flex-col lg:justify-between">
+      <section className="relative hidden overflow-hidden bg-ink p-12 text-paper lg:flex lg:flex-col">
         <Logo className="text-paper" />
-        <div className="relative z-10 max-w-md">
+        <div className="relative z-10 mt-[12vh] max-w-md">
           <h1 className="text-6xl leading-[0.95] font-extrabold tracking-tight">
             Get in.
             <br />
@@ -72,10 +72,10 @@ export function AuthPage({ mode }: { mode: Mode }) {
             Concerts, conferences, matches and opening nights — find what&apos;s on and lock in your seats in seconds.
           </p>
         </div>
-        <p className="relative z-10 text-sm text-paper/50">© {new Date().getFullYear()} Front Row · Event Ticket Booking</p>
+        <p className="relative z-10 mt-auto text-sm text-paper/50">© {new Date().getFullYear()} Front Row · Event Ticket Booking</p>
 
         {/* Decorative stacked tickets */}
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 bottom-24 flex rotate-[-12deg] flex-col gap-5">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-6 flex rotate-[-12deg] flex-col gap-5">
           {[
             ['bg-coral', 'SUNBURN', '21 DEC'],
             ['bg-teal', 'DEVFEST', '26 DEC'],

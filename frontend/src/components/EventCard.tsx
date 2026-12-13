@@ -26,7 +26,7 @@ export function EventCard({ event, now, onBook, style }: EventCardProps) {
     <article className="ticket-shadow animate-rise" style={style}>
       <div className={`ticket flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-white ${canBook ? '' : 'opacity-90'}`}>
         {/* Stub: date + category */}
-        <div className={`relative flex h-[7.25rem] items-end justify-between px-5 pb-4 text-white ${look.stub} ${canBook ? '' : 'grayscale-[0.6]'}`}>
+        <div className={`relative flex h-[7.25rem] items-end justify-between px-5 pb-4 ${look.onStub} ${look.stub} ${canBook ? '' : 'grayscale-[0.6]'}`}>
           <span aria-hidden="true" className="pointer-events-none absolute -top-6 -right-2 font-display text-[7.5rem] leading-none opacity-15 select-none">
             {look.glyph}
           </span>
@@ -40,7 +40,7 @@ export function EventCard({ event, now, onBook, style }: EventCardProps) {
               </span>
             </span>
           </div>
-          <span className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase backdrop-blur">
+          <span className="rounded-full bg-white/25 px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase backdrop-blur">
             {event.category}
           </span>
         </div>

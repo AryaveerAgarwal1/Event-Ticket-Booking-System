@@ -9,7 +9,9 @@ export function Logo({ className = '' }: { className?: string }) {
       <span className="grid size-8 -rotate-6 place-items-center rounded-lg bg-coral text-white shadow-[0_2px_0_var(--color-coral-dark)]">
         <TicketIcon className="size-5" />
       </span>
-      front<span className="text-coral">row</span>
+      <span>
+        front<span className="text-coral">row</span>
+      </span>
     </span>
   );
 }
