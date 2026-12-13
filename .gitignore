@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+backend/reports/
+*.db
+*.db-journal
+.env
+.DS_Store
+*.bundle
