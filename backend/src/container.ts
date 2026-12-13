@@ -1,8 +1,10 @@
-import type { DB } from './db/database';
+import { transactionFor, type DB } from './db/database';
 import type { Clock } from './domain/clock';
+import { BookingRepository } from './repositories/bookingRepository';
 import { EventRepository } from './repositories/eventRepository';
 import { UserRepository } from './repositories/userRepository';
 import { AuthService } from './services/authService';
+import { BookingService } from './services/bookingService';
 import { EventService } from './services/eventService';
 import { TokenService } from './services/tokenService';
 
@@ -25,6 +27,7 @@ export interface Container {
   authService: AuthService;
   userRepository: UserRepository;
   eventService: EventService;
+  bookingService: BookingService;
 }
 
 export function buildContainer(options: ContainerOptions): Container {
@@ -34,6 +37,7 @@ export function buildContainer(options: ContainerOptions): Container {
   const authService = new AuthService(userRepository, tokenService, clock, options.bcryptRounds);
   const eventRepository = new EventRepository(db);
   const eventService = new EventService(eventRepository, clock);
+  const bookingService = new BookingService(new BookingRepository(db), eventRepository, clock, transactionFor(db));
 
-  return { db, clock, tokenService, authService, userRepository, eventService };
+  return { db, clock, tokenService, authService, userRepository, eventService, bookingService };
 }

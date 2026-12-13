@@ -30,6 +30,18 @@ const migrations: string[] = [
      updated_at      TEXT    NOT NULL
    );
    CREATE INDEX idx_events_starts_at ON events (starts_at);`,
+  `CREATE TABLE bookings (
+     id                INTEGER PRIMARY KEY AUTOINCREMENT,
+     user_id           INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+     event_id          INTEGER NOT NULL REFERENCES events (id) ON DELETE CASCADE,
+     tickets           INTEGER NOT NULL CHECK (tickets >= 1),
+     total_price_cents INTEGER NOT NULL CHECK (total_price_cents >= 0),
+     status            TEXT    NOT NULL CHECK (status IN ('confirmed', 'cancelled')),
+     booked_at         TEXT    NOT NULL,
+     cancelled_at      TEXT
+   );
+   CREATE INDEX idx_bookings_user ON bookings (user_id, booked_at);
+   CREATE INDEX idx_bookings_event ON bookings (event_id);`,
 ];
 
 function migrate(db: DB): void {
@@ -42,6 +54,14 @@ function migrate(db: DB): void {
     db.pragma(`user_version = ${migrations.length}`);
   })();
 }
+
+/** Runs `work` atomically; any thrown error rolls the whole unit back. */
+export type Transaction = <T>(work: () => T) => T;
+
+export const transactionFor =
+  (db: DB): Transaction =>
+  (work) =>
+    db.transaction(work)();
 
 /** Opens (creating if needed) the SQLite database file and brings its schema up to date. */
 export function createDatabase(filePath: string): DB {

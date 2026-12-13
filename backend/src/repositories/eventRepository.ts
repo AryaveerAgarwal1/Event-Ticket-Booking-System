@@ -77,6 +77,18 @@ export class EventRepository {
     return this.findById(id);
   }
 
+  /**
+   * Atomically removes `count` seats, but only if that many are still available.
+   * Returns false (and changes nothing) otherwise, which guards against overselling.
+   */
+  takeSeats(id: number, count: number): boolean {
+    return (
+      this.db
+        .prepare('UPDATE events SET seats_available = seats_available - @count WHERE id = @id AND seats_available >= @count')
+        .run({ id, count }).changes > 0
+    );
+  }
+
   /** Returns true when a row was deleted. */
   delete(id: number): boolean {
     return this.db.prepare('DELETE FROM events WHERE id = ?').run(id).changes > 0;
