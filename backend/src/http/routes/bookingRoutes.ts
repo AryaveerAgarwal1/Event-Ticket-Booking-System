@@ -1,6 +1,7 @@
 import { Router, type RequestHandler } from 'express';
 import { toBookingResponse } from '../../domain/booking';
-import type { BookingService } from '../../services/bookingService';
+import type { Clock } from '../../domain/clock';
+import type { BookingService, BookingWithEvent } from '../../services/bookingService';
 import { validate } from '../../validation/validate';
 import { idParamSchema } from '../../validation/commonSchemas';
 import { bookTicketsSchema } from '../../validation/bookingSchemas';
@@ -10,14 +11,18 @@ import { currentUser } from '../middleware/auth';
  * Booking endpoints, mounted at /api. Authentication is applied per route (not to the
  * whole /api prefix) so unknown routes still fall through to a 404.
  */
-export function bookingRoutes(bookings: BookingService, requireAuth: RequestHandler): Router {
+export function bookingRoutes(bookings: BookingService, clock: Clock, requireAuth: RequestHandler): Router {
   const router = Router();
+  const respond = ({ booking, event }: BookingWithEvent) => toBookingResponse(booking, event, clock.now());
 
   router.post('/events/:id/book', requireAuth, (req, res) => {
     const { id } = validate(idParamSchema, req.params);
     const { tickets } = validate(bookTicketsSchema, req.body);
-    const { booking, event } = bookings.book(currentUser(req).id, id, tickets);
-    res.status(201).json(toBookingResponse(booking, event));
+    res.status(201).json(respond(bookings.book(currentUser(req).id, id, tickets)));
+  });
+
+  router.get('/bookings/me', requireAuth, (req, res) => {
+    res.json(bookings.listForUser(currentUser(req).id).map(respond));
   });
 
   return router;

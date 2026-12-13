@@ -1,4 +1,4 @@
-import { toEventResponse, type Event } from './event';
+import { hasStarted, toEventResponse, type Event } from './event';
 import { fromCents } from './money';
 
 export type BookingStatus = 'confirmed' | 'cancelled';
@@ -15,7 +15,11 @@ export interface Booking {
   cancelledAt: string | null;
 }
 
-export const toBookingResponse = (booking: Booking, event: Event) => ({
+/** A booking can be cancelled while it is confirmed and its event has not started. */
+export const canBeCancelled = (booking: Booking, event: Event, now: Date): boolean =>
+  booking.status === 'confirmed' && !hasStarted(event, now);
+
+export const toBookingResponse = (booking: Booking, event: Event, now: Date) => ({
   id: booking.id,
   userId: booking.userId,
   eventId: booking.eventId,
@@ -24,5 +28,6 @@ export const toBookingResponse = (booking: Booking, event: Event) => ({
   status: booking.status,
   bookedAt: booking.bookedAt,
   cancelledAt: booking.cancelledAt,
+  canCancel: canBeCancelled(booking, event, now),
   event: toEventResponse(event),
 });

@@ -23,6 +23,10 @@ export class BookingService {
     private readonly transaction: Transaction,
   ) {}
 
+  listForUser(userId: number): BookingWithEvent[] {
+    return this.bookings.findByUserWithEvents(userId);
+  }
+
   /**
    * Books `tickets` seats for `userId`. Runs in a single transaction so seat
    * counts and booking records can never get out of sync.

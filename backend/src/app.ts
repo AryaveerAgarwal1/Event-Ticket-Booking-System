@@ -27,7 +27,7 @@ export function createApp(container: Container, options: AppOptions = {}): Expre
   // Everything below requires a valid JWT.
   const requireAuth = authenticate(container.tokenService);
   app.use('/api/events', requireAuth, eventRoutes(container.eventService));
-  app.use('/api', bookingRoutes(container.bookingService, requireAuth));
+  app.use('/api', bookingRoutes(container.bookingService, container.clock, requireAuth));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
