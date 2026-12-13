@@ -1,0 +1,89 @@
+
+ RUN  v5.1.2 ./frontend
+      Coverage enabled with v8
+
+ ✓ src/pages/AdminPage.test.tsx > <AdminPage /> > lists all events, including past ones, with stats 107ms
+ ✓ src/pages/AdminPage.test.tsx > <AdminPage /> > adds seats to an event 103ms
+ ✓ src/pages/AdminPage.test.tsx > <AdminPage /> > only sends changed fields when editing 119ms
+ ✓ src/pages/AdminPage.test.tsx > <AdminPage /> > deletes an event after confirmation 48ms
+ ✓ src/pages/EventsPage.test.tsx > <EventsPage /> > lists upcoming events from GET /api/events 144ms
+ ✓ src/pages/EventsPage.test.tsx > <EventsPage /> > switches to the search endpoint when filters are applied 422ms
+ ✓ src/pages/EventsPage.test.tsx > <EventsPage /> > books tickets and updates the seats shown on the card 95ms
+ ✓ src/pages/EventsPage.test.tsx > <EventsPage /> > shows an empty state and an error banner with retry 19ms
+ ✓ src/pages/AuthPage.test.tsx > <AuthPage /> > logs in and redirects to the dashboard 281ms
+ ✓ src/pages/AuthPage.test.tsx > <AuthPage /> > shows the server's error for bad credentials 129ms
+ ✓ src/pages/AuthPage.test.tsx > <AuthPage /> > validates the registration form before calling the API 115ms
+ ✓ src/components/EventFormDialog.test.tsx > validateEventForm > accepts a valid form 2ms
+ ✓ src/components/EventFormDialog.test.tsx > validateEventForm > does not re-check an unchanged start time when editing a past event 0ms
+ ✓ src/components/EventFormDialog.test.tsx > validateEventForm > flags every invalid field 0ms
+ ✓ src/components/EventFormDialog.test.tsx > <EventFormDialog /> > submits a typed EventInput with an ISO start time 347ms
+ ✓ src/components/EventFormDialog.test.tsx > <EventFormDialog /> > shows a server error such as a duplicate code 27ms
+ ✓ src/App.test.tsx > routing and access control > sends anonymous visitors to the login page 99ms
+ ✓ src/App.test.tsx > routing and access control > keeps regular users out of the admin console 34ms
+ ✓ src/App.test.tsx > routing and access control > shows the admin console and its nav link to admins 19ms
+ ✓ src/App.test.tsx > routing and access control > logs out from the navigation bar 58ms
+ ✓ src/App.test.tsx > routing and access control > logs the user out when the API rejects their token 32ms
+ ✓ src/components/BookingDialog.test.tsx > <BookingDialog /> > lets the user choose a ticket count and shows the running total 144ms
+ ✓ src/components/BookingDialog.test.tsx > <BookingDialog /> > does not allow more tickets than seats available 35ms
+ ✓ src/components/BookingDialog.test.tsx > <BookingDialog /> > shows the error returned by the server 31ms
+ ✓ src/pages/MyBookingsPage.test.tsx > <MyBookingsPage /> > shows a Cancel button only on bookings that can still be cancelled 123ms
+ ✓ src/pages/MyBookingsPage.test.tsx > <MyBookingsPage /> > cancels a booking after confirmation and moves it to history 64ms
+ ✓ src/pages/MyBookingsPage.test.tsx > <MyBookingsPage /> > shows an empty state when there are no bookings 9ms
+ ✓ src/components/EventCard.test.tsx > <EventCard /> > shows the event details 75ms
+ ✓ src/components/EventCard.test.tsx > <EventCard /> > calls onBook with the event when "Book" is clicked 32ms
+ ✓ src/components/EventCard.test.tsx > <EventCard /> > disables "Book" when the event is sold out 6ms
+ ✓ src/components/EventCard.test.tsx > <EventCard /> > disables "Book" when the event has already started 5ms
+ ✓ src/api/endpoints.test.ts > toSearchParams > omits empty filters 2ms
+ ✓ src/api/endpoints.test.ts > toSearchParams > trims text filters and passes categories and prices through 0ms
+ ✓ src/api/endpoints.test.ts > toSearchParams > expands local calendar dates to the start and end of that local day 0ms
+ ✓ src/api/endpoints.test.ts > toSearchParams > only sends includePast when set 0ms
+ ✓ src/lib/eventStatus.test.ts > bookingAvailability > is bookable when seats remain and the event is in the future 2ms
+ ✓ src/lib/eventStatus.test.ts > bookingAvailability > is sold out when no seats remain 0ms
+ ✓ src/lib/eventStatus.test.ts > bookingAvailability > is closed once the event has started, even with seats left 0ms
+ ✓ src/lib/eventStatus.test.ts > bookingAvailability > reports "started" before "sold-out" for past events 0ms
+
+ Test Files  10 passed (10)
+      Tests  39 passed (39)
+   Start at  13:18:39
+   Duration  10.04s (environment 45%, tests 32%, setup 13%, import 5%, worker 4%, transform 2%)
+
+Environment  jsdom was created 10 times · 3.82s total, 45% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JUNIT report written to ./docs/test-report/frontend-junit.xml
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   90.89 |    87.97 |   86.01 |   92.75 |                   
+ src/api           |   92.98 |    94.28 |   84.21 |      94 |                   
+  client.ts        |    91.3 |     91.3 |      80 |      95 | 41                
+  endpoints.ts     |   93.93 |      100 |   85.71 |    93.1 | 6,34              
+ src/auth          |   94.87 |    83.33 |    92.3 |   97.05 |                   
+  AuthContext.tsx  |   94.87 |    83.33 |    92.3 |   97.05 | 76                
+ src/components    |   88.57 |    89.63 |   79.48 |   91.51 |                   
+  ...atsDialog.tsx |      80 |    78.57 |      80 |   83.33 | 31-32,40          
+  ...ingDialog.tsx |   90.62 |    91.66 |   85.71 |   96.42 | 58                
+  ...irmDialog.tsx |      80 |    71.42 |     100 |      80 | 25-26             
+  ...ormDialog.tsx |   95.45 |    94.11 |     100 |     100 | 36,63,83          
+  Layout.tsx       |   58.33 |    81.81 |    37.5 |   63.63 | 29-36,62          
+  Modal.tsx        |     100 |       80 |     100 |     100 | 18                
+  ...chFilters.tsx |   72.22 |       84 |   61.53 |   71.42 | 36-48,83          
+  Toast.tsx        |   81.25 |      100 |   55.55 |     100 |                   
+ src/lib           |   97.61 |       75 |   94.73 |     100 |                   
+  format.ts        |     100 |       50 |     100 |     100 | 3-29              
+  useDebounced.ts  |   93.33 |      100 |   88.88 |     100 |                   
+ src/pages         |   90.39 |    85.88 |   90.47 |   91.15 |                   
+  AdminPage.tsx    |   86.76 |    81.81 |   90.62 |   85.45 | ...7,49-52,95,118 
+  AuthPage.tsx     |   95.12 |    91.66 |     100 |   96.96 | 50                
+  EventsPage.tsx   |   93.33 |    81.25 |   88.88 |   96.29 | 88                
+  ...kingsPage.tsx |   89.47 |    86.95 |   86.66 |   90.62 | 27-28,98          
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 90.89% ( 479/527 )
+Branches     : 87.97% ( 344/391 )
+Functions    : 86.01% ( 166/193 )
+Lines        : 92.75% ( 397/428 )
+================================================================================

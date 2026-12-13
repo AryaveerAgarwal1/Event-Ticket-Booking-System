@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="114" failures="0" errors="0" time="8.269">
+  <testsuite name="BookingService (unit)" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:30" time="2.49" tests="3">
+    <testcase classname="BookingService (unit) reports insufficient seats when another booking takes them first (race)" name="BookingService (unit) reports insufficient seats when another booking takes them first (race)" time="0.015">
+    </testcase>
+    <testcase classname="BookingService (unit) does not release seats when a concurrent cancel already flipped the booking" name="BookingService (unit) does not release seats when a concurrent cancel already flipped the booking" time="0.002">
+    </testcase>
+    <testcase classname="BookingService (unit) runs booking inside the injected transaction" name="BookingService (unit) runs booking inside the injected transaction" time="0.006">
+    </testcase>
+  </testsuite>
+  <testsuite name="Cross-cutting behaviour" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:33" time="2.038" tests="5">
+    <testcase classname="Cross-cutting behaviour rejects malformed JSON with 400 INVALID_JSON" name="Cross-cutting behaviour rejects malformed JSON with 400 INVALID_JSON" time="0.048">
+    </testcase>
+    <testcase classname="Cross-cutting behaviour rejects a non-Bearer authorization scheme" name="Cross-cutting behaviour rejects a non-Bearer authorization scheme" time="0.011">
+    </testcase>
+    <testcase classname="Cross-cutting behaviour hides internal errors behind a generic 500" name="Cross-cutting behaviour hides internal errors behind a generic 500" time="0.026">
+    </testcase>
+    <testcase classname="Cross-cutting behaviour removes an event&apos;s bookings when the event is deleted" name="Cross-cutting behaviour removes an event&apos;s bookings when the event is deleted" time="0.027">
+    </testcase>
+    <testcase classname="Cross-cutting behaviour keeps data across database re-opens (file-backed)" name="Cross-cutting behaviour keeps data across database re-opens (file-backed)" time="0.009">
+    </testcase>
+  </testsuite>
+  <testsuite name="Listing and searching events" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:35" time="0.7" tests="18">
+    <testcase classname="Listing and searching events GET /api/events lists upcoming events in chronological order for any logged-in user" name="Listing and searching events GET /api/events lists upcoming events in chronological order for any logged-in user" time="0.064">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events excludes events that have already started" name="Listing and searching events GET /api/events excludes events that have already started" time="0.063">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events requires authentication" name="Listing and searching events GET /api/events requires authentication" time="0.043">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search returns all upcoming events when no filters are given" name="Listing and searching events GET /api/events/search returns all upcoming events when no filters are given" time="0.055">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search matches name by case-insensitive substring" name="Listing and searching events GET /api/events/search matches name by case-insensitive substring" time="0.037">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search matches venue by case-insensitive substring" name="Listing and searching events GET /api/events/search matches venue by case-insensitive substring" time="0.02">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search filters by exact category" name="Listing and searching events GET /api/events/search filters by exact category" time="0.018">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search filters by an inclusive date range" name="Listing and searching events GET /api/events/search filters by an inclusive date range" time="0.018">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search treats a plain date as covering that whole day" name="Listing and searching events GET /api/events/search treats a plain date as covering that whole day" time="0.018">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search filters by an inclusive price range" name="Listing and searching events GET /api/events/search filters by an inclusive price range" time="0.02">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search combines filters with AND" name="Listing and searching events GET /api/events/search combines filters with AND" time="0.025">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search treats LIKE wildcards in text filters literally" name="Listing and searching events GET /api/events/search treats LIKE wildcards in text filters literally" time="0.018">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search excludes started events unless includePast=true" name="Listing and searching events GET /api/events/search excludes started events unless includePast=true" time="0.02">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search rejects unknown category with 400" name="Listing and searching events GET /api/events/search rejects unknown category with 400" time="0.023">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search rejects non-numeric price with 400" name="Listing and searching events GET /api/events/search rejects non-numeric price with 400" time="0.017">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search rejects invalid date with 400" name="Listing and searching events GET /api/events/search rejects invalid date with 400" time="0.018">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search rejects min price above max price with 400" name="Listing and searching events GET /api/events/search rejects min price above max price with 400" time="0.019">
+    </testcase>
+    <testcase classname="Listing and searching events GET /api/events/search rejects dateFrom after dateTo with 400" name="Listing and searching events GET /api/events/search rejects dateFrom after dateTo with 400" time="0.017">
+    </testcase>
+  </testsuite>
+  <testsuite name="POST /api/events/:id/book" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:36" time="0.434" tests="13">
+    <testcase classname="POST /api/events/:id/book books tickets, stores a confirmed booking and decreases seats by that amount" name="POST /api/events/:id/book books tickets, stores a confirmed booking and decreases seats by that amount" time="0.031">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book allows booking exactly the remaining seats, leaving the event sold out" name="POST /api/events/:id/book allows booking exactly the remaining seats, leaving the event sold out" time="0.015">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book rejects zero tickets with 400 and leaves seats unchanged" name="POST /api/events/:id/book rejects zero tickets with 400 and leaves seats unchanged" time="0.021">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book rejects negative tickets with 400 and leaves seats unchanged" name="POST /api/events/:id/book rejects negative tickets with 400 and leaves seats unchanged" time="0.014">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book rejects fractional tickets with 400 and leaves seats unchanged" name="POST /api/events/:id/book rejects fractional tickets with 400 and leaves seats unchanged" time="0.015">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book rejects tickets as a string with 400 and leaves seats unchanged" name="POST /api/events/:id/book rejects tickets as a string with 400 and leaves seats unchanged" time="0.015">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book rejects missing tickets with 400 and leaves seats unchanged" name="POST /api/events/:id/book rejects missing tickets with 400 and leaves seats unchanged" time="0.014">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book rejects more tickets than seats available with 409 and leaves seats unchanged" name="POST /api/events/:id/book rejects more tickets than seats available with 409 and leaves seats unchanged" time="0.015">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book rejects booking a sold-out event" name="POST /api/events/:id/book rejects booking a sold-out event" time="0.018">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book rejects booking an event whose start time has passed" name="POST /api/events/:id/book rejects booking an event whose start time has passed" time="0.015">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book returns 404 for an unknown event" name="POST /api/events/:id/book returns 404 for an unknown event" time="0.015">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book requires authentication" name="POST /api/events/:id/book requires authentication" time="0.013">
+    </testcase>
+    <testcase classname="POST /api/events/:id/book charges the price at the time of booking" name="POST /api/events/:id/book charges the price at the time of booking" time="0.019">
+    </testcase>
+  </testsuite>
+  <testsuite name="POST /api/events (admin only)" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:36" time="0.394" tests="16">
+    <testcase classname="POST /api/events (admin only) creates an event and returns it with a generated id" name="POST /api/events (admin only) creates an event and returns it with a generated id" time="0.03">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) normalises the event code to upper case" name="POST /api/events (admin only) normalises the event code to upper case" time="0.012">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects a duplicate event code (case-insensitive) with a clear 409 error" name="POST /api/events (admin only) rejects a duplicate event code (case-insensitive) with a clear 409 error" time="0.014">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) requires authentication" name="POST /api/events (admin only) requires authentication" time="0.012">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects an invalid token" name="POST /api/events (admin only) rejects an invalid token" time="0.01">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) forbids regular users" name="POST /api/events (admin only) forbids regular users" time="0.011">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects missing name with 400" name="POST /api/events (admin only) rejects missing name with 400" time="0.01">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects blank venue with 400" name="POST /api/events (admin only) rejects blank venue with 400" time="0.012">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects unknown category with 400" name="POST /api/events (admin only) rejects unknown category with 400" time="0.011">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects invalid date with 400" name="POST /api/events (admin only) rejects invalid date with 400" time="0.011">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects negative price with 400" name="POST /api/events (admin only) rejects negative price with 400" time="0.01">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects price with more than 2 decimals with 400" name="POST /api/events (admin only) rejects price with more than 2 decimals with 400" time="0.01">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects fractional seats with 400" name="POST /api/events (admin only) rejects fractional seats with 400" time="0.015">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects negative seats with 400" name="POST /api/events (admin only) rejects negative seats with 400" time="0.013">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects invalid code characters with 400" name="POST /api/events (admin only) rejects invalid code characters with 400" time="0.012">
+    </testcase>
+    <testcase classname="POST /api/events (admin only) rejects an event that starts in the past" name="POST /api/events (admin only) rejects an event that starts in the past" time="0.012">
+    </testcase>
+  </testsuite>
+  <testsuite name="Updating and deleting events (admin only)" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:36" time="0.509" tests="13">
+    <testcase classname="Updating and deleting events (admin only) PUT /api/events/:id updates the given fields and leaves the rest untouched" name="Updating and deleting events (admin only) PUT /api/events/:id updates the given fields and leaves the rest untouched" time="0.085">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) PUT /api/events/:id allows keeping the event&apos;s own code" name="Updating and deleting events (admin only) PUT /api/events/:id allows keeping the event&apos;s own code" time="0.064">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) PUT /api/events/:id rejects changing the code to one used by another event" name="Updating and deleting events (admin only) PUT /api/events/:id rejects changing the code to one used by another event" time="0.033">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) PUT /api/events/:id validates the fields that are provided" name="Updating and deleting events (admin only) PUT /api/events/:id validates the fields that are provided" time="0.039">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) PUT /api/events/:id rejects an empty update" name="Updating and deleting events (admin only) PUT /api/events/:id rejects an empty update" time="0.028">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) PUT /api/events/:id rejects moving the event into the past" name="Updating and deleting events (admin only) PUT /api/events/:id rejects moving the event into the past" time="0.017">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) PUT /api/events/:id returns 404 for an unknown event" name="Updating and deleting events (admin only) PUT /api/events/:id returns 404 for an unknown event" time="0.014">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) PUT /api/events/:id returns 400 for a non-numeric id" name="Updating and deleting events (admin only) PUT /api/events/:id returns 400 for a non-numeric id" time="0.017">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) PUT /api/events/:id forbids regular users" name="Updating and deleting events (admin only) PUT /api/events/:id forbids regular users" time="0.013">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) DELETE /api/events/:id deletes the event" name="Updating and deleting events (admin only) DELETE /api/events/:id deletes the event" time="0.015">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) DELETE /api/events/:id frees the event code for reuse" name="Updating and deleting events (admin only) DELETE /api/events/:id frees the event code for reuse" time="0.016">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) DELETE /api/events/:id returns 404 for an unknown event" name="Updating and deleting events (admin only) DELETE /api/events/:id returns 404 for an unknown event" time="0.013">
+    </testcase>
+    <testcase classname="Updating and deleting events (admin only) DELETE /api/events/:id forbids regular users" name="Updating and deleting events (admin only) DELETE /api/events/:id forbids regular users" time="0.013">
+    </testcase>
+  </testsuite>
+  <testsuite name="POST /api/events/:id/add-seats (admin only)" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:37" time="0.321" tests="9">
+    <testcase classname="POST /api/events/:id/add-seats (admin only) increases seats available by the given amount" name="POST /api/events/:id/add-seats (admin only) increases seats available by the given amount" time="0.039">
+    </testcase>
+    <testcase classname="POST /api/events/:id/add-seats (admin only) re-opens a sold-out event for booking" name="POST /api/events/:id/add-seats (admin only) re-opens a sold-out event for booking" time="0.021">
+    </testcase>
+    <testcase classname="POST /api/events/:id/add-seats (admin only) rejects zero seats with 400" name="POST /api/events/:id/add-seats (admin only) rejects zero seats with 400" time="0.013">
+    </testcase>
+    <testcase classname="POST /api/events/:id/add-seats (admin only) rejects negative seats with 400" name="POST /api/events/:id/add-seats (admin only) rejects negative seats with 400" time="0.014">
+    </testcase>
+    <testcase classname="POST /api/events/:id/add-seats (admin only) rejects fractional seats with 400" name="POST /api/events/:id/add-seats (admin only) rejects fractional seats with 400" time="0.021">
+    </testcase>
+    <testcase classname="POST /api/events/:id/add-seats (admin only) rejects a string seats with 400" name="POST /api/events/:id/add-seats (admin only) rejects a string seats with 400" time="0.014">
+    </testcase>
+    <testcase classname="POST /api/events/:id/add-seats (admin only) rejects missing seats with 400" name="POST /api/events/:id/add-seats (admin only) rejects missing seats with 400" time="0.013">
+    </testcase>
+    <testcase classname="POST /api/events/:id/add-seats (admin only) returns 404 for an unknown event" name="POST /api/events/:id/add-seats (admin only) returns 404 for an unknown event" time="0.014">
+    </testcase>
+    <testcase classname="POST /api/events/:id/add-seats (admin only) forbids regular users" name="POST /api/events/:id/add-seats (admin only) forbids regular users" time="0.013">
+    </testcase>
+  </testsuite>
+  <testsuite name="POST /api/bookings/:id/cancel" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:37" time="0.324" tests="8">
+    <testcase classname="POST /api/bookings/:id/cancel marks the booking cancelled and returns its tickets to the event" name="POST /api/bookings/:id/cancel marks the booking cancelled and returns its tickets to the event" time="0.049">
+    </testcase>
+    <testcase classname="POST /api/bookings/:id/cancel keeps the cancelled booking in the user&apos;s history" name="POST /api/bookings/:id/cancel keeps the cancelled booking in the user&apos;s history" time="0.018">
+    </testcase>
+    <testcase classname="POST /api/bookings/:id/cancel cannot be cancelled twice, and seats are only returned once" name="POST /api/bookings/:id/cancel cannot be cancelled twice, and seats are only returned once" time="0.019">
+    </testcase>
+    <testcase classname="POST /api/bookings/:id/cancel can only be cancelled by the user who made it" name="POST /api/bookings/:id/cancel can only be cancelled by the user who made it" time="0.02">
+    </testcase>
+    <testcase classname="POST /api/bookings/:id/cancel cannot be cancelled by an admin on the user&apos;s behalf" name="POST /api/bookings/:id/cancel cannot be cancelled by an admin on the user&apos;s behalf" time="0.021">
+    </testcase>
+    <testcase classname="POST /api/bookings/:id/cancel cannot be cancelled once the event has started" name="POST /api/bookings/:id/cancel cannot be cancelled once the event has started" time="0.017">
+    </testcase>
+    <testcase classname="POST /api/bookings/:id/cancel returns 404 for an unknown booking" name="POST /api/bookings/:id/cancel returns 404 for an unknown booking" time="0.016">
+    </testcase>
+    <testcase classname="POST /api/bookings/:id/cancel requires authentication" name="POST /api/bookings/:id/cancel requires authentication" time="0.015">
+    </testcase>
+  </testsuite>
+  <testsuite name="Auth API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:38" time="0.256" tests="12">
+    <testcase classname="Auth API POST /api/auth/register creates a user with the &quot;user&quot; role and returns a JWT" name="Auth API POST /api/auth/register creates a user with the &quot;user&quot; role and returns a JWT" time="0.026">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register never returns the password or its hash" name="Auth API POST /api/auth/register never returns the password or its hash" time="0.009">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register ignores any attempt to self-assign the admin role" name="Auth API POST /api/auth/register ignores any attempt to self-assign the admin role" time="0.007">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register normalises email to lower case" name="Auth API POST /api/auth/register normalises email to lower case" time="0.008">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register rejects a duplicate email (case-insensitive) with 409" name="Auth API POST /api/auth/register rejects a duplicate email (case-insensitive) with 409" time="0.009">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register rejects missing name with 400" name="Auth API POST /api/auth/register rejects missing name with 400" time="0.007">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register rejects invalid email with 400" name="Auth API POST /api/auth/register rejects invalid email with 400" time="0.005">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register rejects short password with 400" name="Auth API POST /api/auth/register rejects short password with 400" time="0.005">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/login returns a token for valid credentials" name="Auth API POST /api/auth/login returns a token for valid credentials" time="0.011">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/login rejects a wrong password with 401" name="Auth API POST /api/auth/login rejects a wrong password with 401" time="0.015">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/login rejects an unknown email with the same 401 (no user enumeration)" name="Auth API POST /api/auth/login rejects an unknown email with the same 401 (no user enumeration)" time="0.009">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/login rejects a malformed body with 400" name="Auth API POST /api/auth/login rejects a malformed body with 400" time="0.009">
+    </testcase>
+  </testsuite>
+  <testsuite name="GET /api/bookings/me" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:38" time="0.244" tests="4">
+    <testcase classname="GET /api/bookings/me returns an empty list when the user has no bookings" name="GET /api/bookings/me returns an empty list when the user has no bookings" time="0.035">
+    </testcase>
+    <testcase classname="GET /api/bookings/me lists only the logged-in user&apos;s bookings, newest first, with event details" name="GET /api/bookings/me lists only the logged-in user&apos;s bookings, newest first, with event details" time="0.032">
+    </testcase>
+    <testcase classname="GET /api/bookings/me marks bookings for events that have started as not cancellable" name="GET /api/bookings/me marks bookings for events that have started as not cancellable" time="0.021">
+    </testcase>
+    <testcase classname="GET /api/bookings/me requires authentication" name="GET /api/bookings/me requires authentication" time="0.018">
+    </testcase>
+  </testsuite>
+  <testsuite name="application bootstrap" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:38" time="0.13" tests="3">
+    <testcase classname="application bootstrap responds to the health check" name="application bootstrap responds to the health check" time="0.009">
+    </testcase>
+    <testcase classname="application bootstrap persists data in a SQLite file on disk (not an in-memory database)" name="application bootstrap persists data in a SQLite file on disk (not an in-memory database)" time="0.004">
+    </testcase>
+    <testcase classname="application bootstrap returns a JSON 404 for unknown API routes" name="application bootstrap returns a JSON 404 for unknown API routes" time="0.005">
+    </testcase>
+  </testsuite>
+  <testsuite name="money helpers" errors="0" failures="0" skipped="0" timestamp="2026-12-12T07:48:38" time="0.062" tests="10">
+    <testcase classname="money helpers converts 0.30000000000000004 to 30 cents" name="money helpers converts 0.30000000000000004 to 30 cents" time="0">
+    </testcase>
+    <testcase classname="money helpers converts 1499.99 to 149999 cents" name="money helpers converts 1499.99 to 149999 cents" time="0">
+    </testcase>
+    <testcase classname="money helpers converts 19.995 to 2000 cents" name="money helpers converts 19.995 to 2000 cents" time="0">
+    </testcase>
+    <testcase classname="money helpers converts cents back to a decimal amount" name="money helpers converts cents back to a decimal amount" time="0">
+    </testcase>
+    <testcase classname="money helpers hasAtMostTwoDecimals(10) is true" name="money helpers hasAtMostTwoDecimals(10) is true" time="0">
+    </testcase>
+    <testcase classname="money helpers hasAtMostTwoDecimals(10.5) is true" name="money helpers hasAtMostTwoDecimals(10.5) is true" time="0">
+    </testcase>
+    <testcase classname="money helpers hasAtMostTwoDecimals(10.55) is true" name="money helpers hasAtMostTwoDecimals(10.55) is true" time="0">
+    </testcase>
+    <testcase classname="money helpers hasAtMostTwoDecimals(10.555) is false" name="money helpers hasAtMostTwoDecimals(10.555) is false" time="0.001">
+    </testcase>
+    <testcase classname="hasStarted is false before the start time" name="hasStarted is false before the start time" time="0.006">
+    </testcase>
+    <testcase classname="hasStarted is true exactly at, and after, the start time" name="hasStarted is true exactly at, and after, the start time" time="0">
+    </testcase>
+  </testsuite>
+</testsuites>

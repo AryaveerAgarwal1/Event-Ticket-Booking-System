@@ -7,3 +7,6 @@ backend/reports/
 .env
 .DS_Store
 *.bundle
+*.db-wal
+*.db-shm
+backend/data/
