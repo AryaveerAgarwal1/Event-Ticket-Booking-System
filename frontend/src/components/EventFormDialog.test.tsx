@@ -9,6 +9,10 @@ describe('validateEventForm', () => {
     expect(validateEventForm(valid)).toEqual({});
   });
 
+  it('does not re-check an unchanged start time when editing a past event', () => {
+    expect(validateEventForm({ ...valid, startsAt: '2000-01-01T00:00' }, new Date(), '2000-01-01T00:00')).toEqual({});
+  });
+
   it('flags every invalid field', () => {
     const errors = validateEventForm({ code: 'x', name: ' ', venue: '', category: 'concert', startsAt: '2000-01-01T00:00', price: '1.999', seatsAvailable: '2.5' });
 

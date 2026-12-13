@@ -23,14 +23,18 @@ const initialValues = (event?: EventItem): FormValues => ({
   seatsAvailable: event ? String(event.seatsAvailable) : '',
 });
 
-/** Client-side checks mirroring the API's validation, for instant feedback. */
-export function validateEventForm(v: FormValues, now = new Date()): FormErrors {
+/**
+ * Client-side checks mirroring the API's validation, for instant feedback.
+ * `unchangedStartsAt` is the form value of an edited event's original start: it is not
+ * re-checked against "now", so past events can still have other details corrected.
+ */
+export function validateEventForm(v: FormValues, now = new Date(), unchangedStartsAt?: string): FormErrors {
   const errors: FormErrors = {};
   if (!/^[A-Za-z0-9][A-Za-z0-9_-]{1,31}$/.test(v.code.trim())) errors.code = '2–32 letters, digits, “-” or “_”';
   if (!v.name.trim()) errors.name = 'Name is required';
   if (!v.venue.trim()) errors.venue = 'Venue is required';
   if (!v.startsAt) errors.startsAt = 'Pick a date and time';
-  else if (new Date(v.startsAt).getTime() <= now.getTime()) errors.startsAt = 'Must be in the future';
+  else if (v.startsAt !== unchangedStartsAt && new Date(v.startsAt).getTime() <= now.getTime()) errors.startsAt = 'Must be in the future';
   if (!/^\d+(\.\d{1,2})?$/.test(v.price.trim())) errors.price = 'A non-negative amount with up to 2 decimals';
   if (!/^\d+$/.test(v.seatsAvailable.trim())) errors.seatsAvailable = 'A whole number, 0 or more';
   return errors;
@@ -52,7 +56,8 @@ export function EventFormDialog({ event, onSubmit, onClose }: EventFormDialogPro
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const found = validateEventForm(values);
+    const originalStart = event ? toLocalInputValue(event.startsAt) : undefined;
+    const found = validateEventForm(values, new Date(), originalStart);
     setErrors(found);
     setServerError(null);
     if (Object.keys(found).length) return;
@@ -64,7 +69,8 @@ export function EventFormDialog({ event, onSubmit, onClose }: EventFormDialogPro
         name: values.name.trim(),
         venue: values.venue.trim(),
         category: values.category as Category,
-        startsAt: new Date(values.startsAt).toISOString(),
+        // datetime-local has minute precision; keep the exact original instant when untouched.
+        startsAt: event && values.startsAt === originalStart ? event.startsAt : new Date(values.startsAt).toISOString(),
         price: Number(values.price),
         seatsAvailable: Number(values.seatsAvailable),
       });
