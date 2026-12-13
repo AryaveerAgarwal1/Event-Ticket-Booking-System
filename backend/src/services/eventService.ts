@@ -1,5 +1,5 @@
 import type { Clock } from '../domain/clock';
-import { ConflictError, ValidationError } from '../domain/errors';
+import { ConflictError, NotFoundError, ValidationError } from '../domain/errors';
 import type { Event, EventCategory } from '../domain/event';
 import type { EventSearchCriteria } from '../domain/eventSearch';
 import { toCents } from '../domain/money';
@@ -14,6 +14,8 @@ export interface EventInput {
   price: number;
   seatsAvailable: number;
 }
+
+export const eventNotFound = (id: number) => new NotFoundError(`Event ${id} not found`, 'EVENT_NOT_FOUND');
 
 /** Business rules for managing events. */
 export class EventService {
@@ -39,6 +41,35 @@ export class EventService {
       createdAt: now,
       updatedAt: now,
     });
+  }
+
+  /** Applies a partial update, re-checking code uniqueness and the start time. */
+  update(id: number, input: Partial<EventInput>): Event {
+    this.getById(id);
+    const code = input.code?.toUpperCase();
+    if (code) this.assertCodeAvailable(code, id);
+    if (input.startsAt) this.assertInFuture(input.startsAt);
+
+    return this.events.update(id, {
+      code,
+      name: input.name,
+      venue: input.venue,
+      category: input.category,
+      startsAt: input.startsAt ? new Date(input.startsAt).toISOString() : undefined,
+      priceCents: input.price === undefined ? undefined : toCents(input.price),
+      seatsAvailable: input.seatsAvailable,
+      updatedAt: this.clock.now().toISOString(),
+    })!;
+  }
+
+  delete(id: number): void {
+    if (!this.events.delete(id)) throw eventNotFound(id);
+  }
+
+  getById(id: number): Event {
+    const event = this.events.findById(id);
+    if (!event) throw eventNotFound(id);
+    return event;
   }
 
   /** Events that have not started yet, soonest first. */

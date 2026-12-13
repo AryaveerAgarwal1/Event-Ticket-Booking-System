@@ -57,6 +57,31 @@ export class EventRepository {
     return row ? toEvent(row) : undefined;
   }
 
+  /** Persists the given changes and returns the updated event. */
+  update(id: number, changes: Partial<Omit<Event, 'id' | 'createdAt'>>): Event | undefined {
+    const columns: Record<string, string> = {
+      code: 'code',
+      name: 'name',
+      venue: 'venue',
+      category: 'category',
+      startsAt: 'starts_at',
+      priceCents: 'price_cents',
+      seatsAvailable: 'seats_available',
+      updatedAt: 'updated_at',
+    };
+    const entries = Object.entries(changes).filter(([key, value]) => key in columns && value !== undefined);
+    if (entries.length > 0) {
+      const assignments = entries.map(([key]) => `${columns[key]} = @${key}`).join(', ');
+      this.db.prepare(`UPDATE events SET ${assignments} WHERE id = @id`).run({ ...Object.fromEntries(entries), id });
+    }
+    return this.findById(id);
+  }
+
+  /** Returns true when a row was deleted. */
+  delete(id: number): boolean {
+    return this.db.prepare('DELETE FROM events WHERE id = ?').run(id).changes > 0;
+  }
+
   /** Returns events matching every given criterion, soonest first. */
   search(criteria: EventSearchCriteria): Event[] {
     const clauses: string[] = [];

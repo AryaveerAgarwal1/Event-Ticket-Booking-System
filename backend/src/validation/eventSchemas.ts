@@ -72,3 +72,10 @@ export const eventSearchSchema = z
     message: 'dateFrom cannot be after dateTo',
     path: ['dateFrom'],
   });
+
+/** PUT /api/events/:id accepts any subset of the event fields, but at least one. */
+export const eventUpdateSchema = eventInputSchema
+  .partial()
+  .refine((v) => Object.values(v).some((field) => field !== undefined), {
+    message: 'Provide at least one field to update',
+  });
