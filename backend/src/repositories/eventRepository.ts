@@ -89,6 +89,14 @@ export class EventRepository {
     );
   }
 
+  /** Returns seats to an event (cancellations, admin top-ups). Returns false if the event does not exist. */
+  releaseSeats(id: number, count: number): boolean {
+    return (
+      this.db.prepare('UPDATE events SET seats_available = seats_available + @count WHERE id = @id').run({ id, count })
+        .changes > 0
+    );
+  }
+
   /** Returns true when a row was deleted. */
   delete(id: number): boolean {
     return this.db.prepare('DELETE FROM events WHERE id = ?').run(id).changes > 0;

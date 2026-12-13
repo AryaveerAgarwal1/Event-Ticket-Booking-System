@@ -62,6 +62,12 @@ export class EventService {
     })!;
   }
 
+  /** Adds capacity to an event. */
+  addSeats(id: number, seats: number): Event {
+    if (!this.events.releaseSeats(id, seats)) throw eventNotFound(id);
+    return this.getById(id);
+  }
+
   delete(id: number): void {
     if (!this.events.delete(id)) throw eventNotFound(id);
   }

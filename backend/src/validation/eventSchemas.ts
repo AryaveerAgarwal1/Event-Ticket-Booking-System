@@ -79,3 +79,9 @@ export const eventUpdateSchema = eventInputSchema
   .refine((v) => Object.values(v).some((field) => field !== undefined), {
     message: 'Provide at least one field to update',
   });
+
+const SEATS_MESSAGE = 'Seats must be a whole number of at least 1';
+
+export const addSeatsSchema = z.object({
+  seats: z.number({ message: SEATS_MESSAGE }).int(SEATS_MESSAGE).min(1, SEATS_MESSAGE).max(1_000_000),
+});

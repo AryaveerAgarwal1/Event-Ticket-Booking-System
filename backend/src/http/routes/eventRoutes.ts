@@ -2,7 +2,7 @@ import { Router, type RequestHandler } from 'express';
 import { toEventResponse } from '../../domain/event';
 import type { EventService } from '../../services/eventService';
 import { validate } from '../../validation/validate';
-import { eventInputSchema, eventSearchSchema, eventUpdateSchema } from '../../validation/eventSchemas';
+import { addSeatsSchema, eventInputSchema, eventSearchSchema, eventUpdateSchema } from '../../validation/eventSchemas';
 import { idParamSchema } from '../../validation/commonSchemas';
 import { toCents } from '../../domain/money';
 import { requireRole } from '../middleware/auth';
@@ -42,6 +42,12 @@ export function eventRoutes(events: EventService): Router {
     const { id } = validate(idParamSchema, req.params);
     const changes = validate(eventUpdateSchema, req.body);
     res.json(toEventResponse(events.update(id, changes)));
+  });
+
+  router.post('/:id/add-seats', adminOnly, (req, res) => {
+    const { id } = validate(idParamSchema, req.params);
+    const { seats } = validate(addSeatsSchema, req.body);
+    res.json(toEventResponse(events.addSeats(id, seats)));
   });
 
   router.delete('/:id', adminOnly, (req, res) => {
