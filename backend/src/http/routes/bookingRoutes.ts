@@ -25,5 +25,10 @@ export function bookingRoutes(bookings: BookingService, clock: Clock, requireAut
     res.json(bookings.listForUser(currentUser(req).id).map(respond));
   });
 
+  router.post('/bookings/:id/cancel', requireAuth, (req, res) => {
+    const { id } = validate(idParamSchema, req.params);
+    res.json(respond(bookings.cancel(currentUser(req).id, id)));
+  });
+
   return router;
 }

@@ -1,7 +1,7 @@
 import type { Transaction } from '../db/database';
 import type { Booking } from '../domain/booking';
 import type { Clock } from '../domain/clock';
-import { ConflictError } from '../domain/errors';
+import { ConflictError, ForbiddenError, NotFoundError } from '../domain/errors';
 import { hasStarted, type Event } from '../domain/event';
 import type { BookingRepository } from '../repositories/bookingRepository';
 import type { EventRepository } from '../repositories/eventRepository';
@@ -56,6 +56,36 @@ export class BookingService {
         bookedAt: now.toISOString(),
       });
       return { booking, event: this.events.findById(eventId)! };
+    });
+  }
+
+  /**
+   * Cancels a booking on behalf of its owner and returns the tickets to the event.
+   * Only the user who made the booking may cancel it, once, before the event starts.
+   */
+  cancel(userId: number, bookingId: number): BookingWithEvent {
+    return this.transaction(() => {
+      const now = this.clock.now();
+      const booking = this.bookings.findById(bookingId);
+      if (!booking) throw new NotFoundError(`Booking ${bookingId} not found`, 'BOOKING_NOT_FOUND');
+      if (booking.userId !== userId) {
+        throw new ForbiddenError('Only the user who made this booking can cancel it', 'NOT_BOOKING_OWNER');
+      }
+      if (booking.status === 'cancelled') {
+        throw new ConflictError('This booking has already been cancelled', 'BOOKING_ALREADY_CANCELLED');
+      }
+
+      const event = this.events.findById(booking.eventId)!;
+      if (hasStarted(event, now)) {
+        throw new ConflictError('Bookings cannot be cancelled after the event has started', 'EVENT_ALREADY_STARTED');
+      }
+
+      if (!this.bookings.markCancelled(bookingId, now.toISOString())) {
+        throw new ConflictError('This booking has already been cancelled', 'BOOKING_ALREADY_CANCELLED');
+      }
+      this.events.releaseSeats(event.id, booking.tickets);
+
+      return { booking: this.bookings.findById(bookingId)!, event: this.events.findById(event.id)! };
     });
   }
 }

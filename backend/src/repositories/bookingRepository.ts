@@ -70,6 +70,15 @@ export class BookingRepository {
     return row ? toBooking(row) : undefined;
   }
 
+  /** Flips a confirmed booking to cancelled. Returns false if it was not confirmed. */
+  markCancelled(id: number, cancelledAt: string): boolean {
+    return (
+      this.db
+        .prepare(`UPDATE bookings SET status = 'cancelled', cancelled_at = ? WHERE id = ? AND status = 'confirmed'`)
+        .run(cancelledAt, id).changes > 0
+    );
+  }
+
   /** A user's bookings with their events, newest booking first. */
   findByUserWithEvents(userId: number): Array<{ booking: Booking; event: Event }> {
     const rows = this.db
