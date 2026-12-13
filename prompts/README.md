@@ -9,7 +9,7 @@ This folder contains the AI conversation history used during the development of 
 
 ## Session History
 
-- **Claude:** https://claude.ai/chat/20374ae2-5fae-4a71-9eda-bd9e4cf23e3e
-- **ChatGPT:** https://chatgpt.com/c/6b1ec297-fdb8-83e8-b0df-b5e04a3c19aa
+- **Claude:** https://claude.ai/share/8d948d69-d3bd-41f8-bcd9-6930b3d0cc3f
+- **ChatGPT:** https://chatgpt.com/share/6b1ecd59-84d4-83e8-ba62-059b9031b17f
 
 Both tools were used as development assistants. Their suggestions were reviewed and evaluated during the development process.
