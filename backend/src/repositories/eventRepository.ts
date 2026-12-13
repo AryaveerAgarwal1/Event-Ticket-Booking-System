@@ -1,32 +1,7 @@
 import type { DB } from '../db/database';
-import type { Event, EventCategory } from '../domain/event';
+import type { Event } from '../domain/event';
+import { mapEventRow } from './eventRowMapper';
 import type { EventSearchCriteria } from '../domain/eventSearch';
-
-interface EventRow {
-  id: number;
-  code: string;
-  name: string;
-  venue: string;
-  category: EventCategory;
-  starts_at: string;
-  price_cents: number;
-  seats_available: number;
-  created_at: string;
-  updated_at: string;
-}
-
-const toEvent = (row: EventRow): Event => ({
-  id: row.id,
-  code: row.code,
-  name: row.name,
-  venue: row.venue,
-  category: row.category,
-  startsAt: row.starts_at,
-  priceCents: row.price_cents,
-  seatsAvailable: row.seats_available,
-  createdAt: row.created_at,
-  updatedAt: row.updated_at,
-});
 
 export type NewEvent = Omit<Event, 'id'>;
 
@@ -48,13 +23,13 @@ export class EventRepository {
   }
 
   findById(id: number): Event | undefined {
-    const row = this.db.prepare('SELECT * FROM events WHERE id = ?').get(id) as EventRow | undefined;
-    return row ? toEvent(row) : undefined;
+    const row = this.db.prepare('SELECT * FROM events WHERE id = ?').get(id) as Record<string, unknown> | undefined;
+    return row ? mapEventRow(row) : undefined;
   }
 
   findByCode(code: string): Event | undefined {
-    const row = this.db.prepare('SELECT * FROM events WHERE code = ?').get(code) as EventRow | undefined;
-    return row ? toEvent(row) : undefined;
+    const row = this.db.prepare('SELECT * FROM events WHERE code = ?').get(code) as Record<string, unknown> | undefined;
+    return row ? mapEventRow(row) : undefined;
   }
 
   /** Persists the given changes and returns the updated event. */
@@ -143,7 +118,7 @@ export class EventRepository {
     const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
     const rows = this.db
       .prepare(`SELECT * FROM events ${where} ORDER BY starts_at ASC, id ASC`)
-      .all(params) as EventRow[];
-    return rows.map(toEvent);
+      .all(params) as Record<string, unknown>[];
+    return rows.map((row) => mapEventRow(row));
   }
 }

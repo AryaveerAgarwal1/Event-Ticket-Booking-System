@@ -1,6 +1,7 @@
 import type { DB } from '../db/database';
 import type { Booking, BookingStatus } from '../domain/booking';
-import type { Event, EventCategory } from '../domain/event';
+import type { Event } from '../domain/event';
+import { EVENT_JOIN_COLUMNS, mapEventRow } from './eventRowMapper';
 
 interface BookingRow {
   id: number;
@@ -22,31 +23,6 @@ const toBooking = (row: BookingRow): Booking => ({
   status: row.status,
   bookedAt: row.booked_at,
   cancelledAt: row.cancelled_at,
-});
-
-interface BookingWithEventRow extends BookingRow {
-  e_code: string;
-  e_name: string;
-  e_venue: string;
-  e_category: EventCategory;
-  e_starts_at: string;
-  e_price_cents: number;
-  e_seats_available: number;
-  e_created_at: string;
-  e_updated_at: string;
-}
-
-const toEventFromJoin = (row: BookingWithEventRow): Event => ({
-  id: row.event_id,
-  code: row.e_code,
-  name: row.e_name,
-  venue: row.e_venue,
-  category: row.e_category,
-  startsAt: row.e_starts_at,
-  priceCents: row.e_price_cents,
-  seatsAvailable: row.e_seats_available,
-  createdAt: row.e_created_at,
-  updatedAt: row.e_updated_at,
 });
 
 export type NewBooking = Omit<Booking, 'id' | 'cancelledAt' | 'status'>;
@@ -83,16 +59,13 @@ export class BookingRepository {
   findByUserWithEvents(userId: number): Array<{ booking: Booking; event: Event }> {
     const rows = this.db
       .prepare(
-        `SELECT b.*,
-                e.code AS e_code, e.name AS e_name, e.venue AS e_venue, e.category AS e_category,
-                e.starts_at AS e_starts_at, e.price_cents AS e_price_cents,
-                e.seats_available AS e_seats_available, e.created_at AS e_created_at, e.updated_at AS e_updated_at
+        `SELECT b.*, ${EVENT_JOIN_COLUMNS}
            FROM bookings b
            JOIN events e ON e.id = b.event_id
           WHERE b.user_id = ?
           ORDER BY b.booked_at DESC, b.id DESC`,
       )
-      .all(userId) as BookingWithEventRow[];
-    return rows.map((row) => ({ booking: toBooking(row), event: toEventFromJoin(row) }));
+      .all(userId) as Array<BookingRow & Record<string, unknown>>;
+    return rows.map((row) => ({ booking: toBooking(row), event: mapEventRow(row, 'e_', row.event_id) }));
   }
 }

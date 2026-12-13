@@ -1,5 +1,5 @@
 import type { Clock } from '../domain/clock';
-import { ConflictError, NotFoundError, ValidationError } from '../domain/errors';
+import { ConflictError, ValidationError, eventNotFound } from '../domain/errors';
 import type { Event, EventCategory } from '../domain/event';
 import type { EventSearchCriteria } from '../domain/eventSearch';
 import { toCents } from '../domain/money';
@@ -14,8 +14,6 @@ export interface EventInput {
   price: number;
   seatsAvailable: number;
 }
-
-export const eventNotFound = (id: number) => new NotFoundError(`Event ${id} not found`, 'EVENT_NOT_FOUND');
 
 /** Business rules for managing events. */
 export class EventService {

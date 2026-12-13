@@ -43,3 +43,7 @@ export class ConflictError extends AppError {
     super(409, code, message);
   }
 }
+
+export const eventNotFound = (id: number) => new NotFoundError(`Event ${id} not found`, 'EVENT_NOT_FOUND');
+
+export const bookingNotFound = (id: number) => new NotFoundError(`Booking ${id} not found`, 'BOOKING_NOT_FOUND');
