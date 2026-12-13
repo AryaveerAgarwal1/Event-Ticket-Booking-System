@@ -251,28 +251,33 @@ Full results: [TEST_REPORT.md](TEST_REPORT.md).
 - **Deleting an event removes its bookings**. A real system would probably soft-delete or refund instead.
 
 ---
+# My AI Usage
 
-## My AI Usage
+## Tools Used
 
-<!-- Candidate: review and personalise this section before submitting; you will be asked about it in the interview. -->
+- **Claude (Anthropic), Opus model:** Used throughout the development process as a pair programmer for implementation, testing, debugging, frontend development, and documentation.
+- **ChatGPT (OpenAI):** Used to understand assessment requirements, discuss technical approaches, identify potential edge cases, review documentation, and improve project explanations.
 
-### Tools used
+## How I Used AI
 
-- **Claude (Anthropic), Opus model, in the Claude app.** This was the only AI tool used.
+I used AI tools as development assistants throughout the Event Ticket Booking System kata.
 
-### How I used it
+- **Planning:** Used AI to break down the assessment into smaller development tasks and understand the required backend, frontend, and database architecture.
+- **Test-Driven Development:** Used Claude to draft test cases based on the business requirements and follow the Red-Green-Refactor approach.
+- **Implementation:** Claude assisted with backend APIs, authentication, database operations, booking workflows, and React frontend components.
+- **Debugging:** Used AI assistance to investigate test failures, validation issues, and frontend problems.
+- **Code Review:** Used AI to identify edge cases, discuss improvements, and review implementation decisions.
+- **Documentation:** Used Claude and ChatGPT to improve README documentation, explain technical decisions, and organise the AI usage records.
 
-I used Claude as a pair programmer throughout the whole kata. It did a large share of the typing, and I directed it and reviewed the results.
+## Reflection
 
-- **Planning**: breaking the brief into a TDD sequence (auth → events → search → bookings → cancellation), and choosing the stack (Express + SQLite + zod; React + Vite + Tailwind).
-- **Tests first**: for each feature, Claude drafted the failing Jest/Supertest specs from the business rules in the brief (including edge cases such as LIKE wildcards in search, role injection on sign-up and booking exactly the remaining seats). I committed those red before any implementation existed.
-- **Implementation**: Claude wrote the repositories, services, middleware and routes to make each red suite pass. Then we refactored (shared row mapper, central not-found errors, user-facing validation messages) with the tests staying green.
-- **Debugging**: two failures were caught by tests and fixed with Claude. Mounting auth on all of `/api` turned unknown routes into 401s instead of 404s, and the admin edit form was re-sending an unchanged start time.
-- **Frontend and design**: Claude generated the React components and the ticket-stub visual design. It then took Playwright screenshots, reviewed them, and fixed the problems it found (overlapping text on the login panel, low contrast on one category colour, washed-out disabled buttons, chip overflow on mobile).
-- **Docs**: Claude drafted this README, the test report and the seed data.
+Using AI changed the way I approached development. Instead of spending all my time writing boilerplate code, I could focus more on understanding requirements, reviewing implementations, and testing different scenarios.
 
-Every commit where AI was used carries a `Co-Authored-By: Claude` trailer, as the brief asks. The complete, unedited chat history is in [`prompts/`](prompts/).
+The biggest benefit was getting help with edge cases and exploring alternative solutions. However, I also realised that blindly accepting AI-generated code can create problems. I made an effort to review suggestions, understand the implementation, and test the functionality rather than relying on AI responses without verification.
 
+Overall, AI helped me work more efficiently, but understanding the code and taking responsibility for the final implementation remained important throughout the project.
+
+The relevant AI conversation history and session share links are available in the `prompts/` directory.
 ### Reflection
 
 Using AI changed my role from writing every line to specifying behaviour and reviewing it. TDD made that safe: because the tests encoded the brief's rules before the code existed, I could judge AI-generated code by whether it met an agreed specification, rather than whether it merely looked plausible. The biggest gains were speed on boilerplate (validation schemas, repository mapping, accessible dialogs) and the breadth of edge cases suggested. The main risk was accepting code without understanding it. I countered that by reading each diff, keeping layers small and single-purpose, and making sure I can explain every design decision above, including the concurrency guards and integer-cents money handling.
