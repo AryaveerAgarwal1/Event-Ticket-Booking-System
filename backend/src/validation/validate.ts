@@ -10,7 +10,8 @@ export function validate<T>(schema: ZodType<T>, input: unknown): T {
     field: issue.path.join('.') || undefined,
     message: issue.message,
   }));
-  const summary = details.map((d) => (d.field ? `${d.field}: ${d.message}` : d.message)).join('; ');
+  // Messages are written to be user-facing on their own; field names stay in `details`.
+  const summary = [...new Set(details.map((d) => d.message))].join('; ');
   throw new ValidationError(summary || 'Invalid request', details);
 }
 
